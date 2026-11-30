@@ -1,5 +1,8 @@
 package leetcode.strings;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static leetcode.common.Check.*;
 
 /**
@@ -10,8 +13,24 @@ import static leetcode.common.Check.*;
  */
 public class P0290_WordPattern {
     public boolean wordPattern(String pattern, String s) {
-        // TODO
-        return false;
+        Map<Character, String> dict = new HashMap<>();
+        for (int i = 0; i < pattern.length() - 1; i++) {
+            Character c = pattern.charAt(i);
+            int spaceIndex = s.indexOf(' ');
+            if (spaceIndex == -1)  return false;
+            String subString = s.substring(0, spaceIndex);
+            s = s.substring(spaceIndex + 1);
+            if (!dict.containsKey(c)) {
+                if (dict.containsValue(subString)) return false;
+                dict.put(c, subString);
+                continue;
+            }
+            if (!dict.get(c).equals(subString)) return false;
+        }
+        if (s.contains(" ")) return false;
+        Character last = pattern.charAt(pattern.length()-1);
+        String lastValue = dict.get(last);
+        return (lastValue == null || s.equals(lastValue)) && (lastValue != null || !dict.containsValue(s));
     }
 
     public static void main(String[] args) {
