@@ -9,8 +9,30 @@ import static leetcode.common.Check.*;
  * Time O(?), Space O(?).
  */
 public class P0167_TwoSumIIInputArrayIsSorted {
+//    public int[] twoSum(int[] numbers, int target) {
+//        for (int i = 0; i < numbers.length; i++) {
+//            for (int j = i + 1; j < numbers.length; j++) {
+//                if (numbers[i] + numbers[j] > target) break;
+//                if (numbers[i] + numbers[j] == target) {
+//                    return new int[]{i + 1, j + 1};
+//                }
+//            }
+//        }
+//        return null;
+//    }
     public int[] twoSum(int[] numbers, int target) {
-        // TODO
+        boolean bool = true;
+        int i = 0;
+        int j = numbers.length - 1;
+        while (i < j) {
+            int sum = numbers[i] + numbers[j];
+            if (sum == target) return new int[]{i + 1, j + 1};
+            if (sum < target) {
+                i++;
+            } else {
+                j--;
+            }
+        };
         return null;
     }
 
