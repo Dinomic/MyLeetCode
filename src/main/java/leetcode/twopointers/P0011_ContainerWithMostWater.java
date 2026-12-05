@@ -10,8 +10,19 @@ import static leetcode.common.Check.*;
  */
 public class P0011_ContainerWithMostWater {
     public int maxArea(int[] height) {
-        // TODO
-        return 0;
+        int l = 0;
+        int r = height.length - 1;
+        int max = (r - l) * Math.min(height[l], height[r]);
+        while (l<r) {
+            if (height[l] < height[r]) {
+                l++;
+            } else {
+                r--;
+            }
+
+            if ((r - l) * Math.min(height[l], height[r]) > max) max = (r - l) * Math.min(height[l], height[r]);
+        }
+        return max;
     }
 
     public static void main(String[] args) {
