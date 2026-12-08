@@ -10,8 +10,18 @@ import static leetcode.common.Check.*;
  */
 public class P0121_BestTimeToBuyAndSellStock {
     public int maxProfit(int[] prices) {
-        // TODO
-        return 0;
+        int l = 0;
+        int max = 0;
+        int r = 1;
+        while (r < prices.length){
+            if (prices[r] < prices[l]){
+                l = r;
+            } else if (prices[r] - prices[l] > max) {
+                max = prices[r] - prices[l];
+            }
+            r++;
+        }
+        return max;
     }
 
     public static void main(String[] args) {
